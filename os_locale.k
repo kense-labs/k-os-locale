@@ -1,7 +1,7 @@
 namespace os_locale;
 
 import std;
-import .internal.core;
+import .internal.os_locale_core;
 
 struct LocaleInfo {
     ok:          bool = false,
@@ -22,7 +22,7 @@ fn current_locale(tag: const u8[:]) -> LocaleInfo {
         return LocaleInfo { ok: false, rc: 1, .. };
     }
     if tag.len == 2 {
-        if !core::is_lower(tag[0]) || !core::is_lower(tag[1]) {
+        if !os_locale_core::is_lower(tag[0]) || !os_locale_core::is_lower(tag[1]) {
             return LocaleInfo { ok: false, rc: 2, .. };
         }
         let c0: i64 = tag[0];
@@ -31,7 +31,7 @@ fn current_locale(tag: const u8[:]) -> LocaleInfo {
         return LocaleInfo { ok: true, rc: 0, has_region: false, lang_code: lc, region_code: 0 };
     }
     if tag.len == 5 && (tag[2] == 95 || tag[2] == 45) {
-        if !core::is_lower(tag[0]) || !core::is_lower(tag[1]) || !core::is_upper(tag[3]) || !core::is_upper(tag[4]) {
+        if !os_locale_core::is_lower(tag[0]) || !os_locale_core::is_lower(tag[1]) || !os_locale_core::is_upper(tag[3]) || !os_locale_core::is_upper(tag[4]) {
             return LocaleInfo { ok: false, rc: 2, .. };
         }
         let l0: i64 = tag[0];
