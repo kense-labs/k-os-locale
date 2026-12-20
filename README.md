@@ -1,6 +1,6 @@
 # k-os-locale
 
-K1068 · 区域偏好 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1068 · 区域偏好 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 系统区域偏好解析器，识别 POSIX/BCP-47 格式（如 zh_CN、en-US、en）并校验语言小写与地区大写规范。
 
@@ -11,7 +11,7 @@ K1068 · 区域偏好 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import os_locale;`：
 
 ```sh
-k add kense-labs/k-os-locale --version "^0.1.0"
+k add kense-labs/k-os-locale --version "^0.1.1"
 k lock
 k audit
 ```
