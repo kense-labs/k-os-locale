@@ -11,13 +11,13 @@ struct LocaleInfo {
     region_code: i64  = 0,
 }
 
-fn locale_diagnostic(rc: i64) -> const u8[:] {
+inline fn locale_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "locale unavailable or empty"; }
     return "malformed locale tag";
 }
 
-fn current_locale(tag: const u8[:]) -> LocaleInfo {
+inline fn current_locale(tag: const u8[:]) -> LocaleInfo {
     if tag.len == 0 {
         return LocaleInfo { ok: false, rc: 1, .. };
     }
